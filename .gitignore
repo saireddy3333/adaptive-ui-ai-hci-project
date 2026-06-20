@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+.playwright/
+playwright-report/
+test-results/
+**pycache**/
+*.pyc
+.cache/
+dist/
+build/
+coverage/
+~$*.docx

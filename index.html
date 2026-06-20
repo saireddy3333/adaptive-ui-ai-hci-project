@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI-Adaptive Study Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">AI/HCI adaptive interface demo</p>
+        <h1>AI-Adaptive Study Dashboard</h1>
+        <p class="lede">
+          A local, rule-based intelligent interface that adapts study guidance,
+          layout density, accessibility styling, and recommendations from user
+          preferences and behavior.
+        </p>
+      </div>
+      <section class="engine-summary" aria-label="Current adaptive state">
+        <span id="profileBadge">Intermediate</span>
+        <span id="goalBadge">Learn Fast</span>
+        <span id="layoutBadge">Balanced layout</span>
+      </section>
+    </header>
+
+    <main id="dashboard" class="app-shell">
+      <aside class="control-panel" aria-labelledby="profile-controls-title">
+        <div class="panel-heading">
+          <p class="eyebrow">Profile controls</p>
+          <h2 id="profile-controls-title">Personalization inputs</h2>
+        </div>
+
+        <label for="userLevel">User profile</label>
+        <select id="userLevel">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+
+        <label for="goal">Learning goal</label>
+        <select id="goal">
+          <option value="learn_fast">Learn Fast</option>
+          <option value="reduce_stress">Reduce Stress</option>
+          <option value="deep_focus">Deep Focus</option>
+        </select>
+
+        <label for="accessibilityMode">Accessibility preference</label>
+        <select id="accessibilityMode">
+          <option value="default">Default</option>
+          <option value="large_text">Large Text</option>
+          <option value="high_contrast">High Contrast</option>
+        </select>
+
+        <fieldset>
+          <legend>Preferred study block</legend>
+          <div class="segmented" id="timePreferenceGroup">
+            <button type="button" data-time="morning">Morning</button>
+            <button type="button" data-time="afternoon">Afternoon</button>
+            <button type="button" data-time="evening">Evening</button>
+          </div>
+        </fieldset>
+
+        <button id="resetProfile" class="secondary-button" type="button">
+          Reset Profile
+        </button>
+      </aside>
+
+      <section class="dashboard-grid">
+        <article class="hero-card">
+          <div>
+            <p class="eyebrow">Recommended next step</p>
+            <h2 id="heroTitle">Start a focused learning sprint</h2>
+            <p id="heroCopy">
+              Your dashboard is balancing guidance, progress visibility, and a
+              manageable number of choices.
+            </p>
+          </div>
+          <button id="primaryAction" class="primary-button" type="button">
+            Log study interaction
+          </button>
+        </article>
+
+        <section class="metrics-row" aria-label="Adaptive study metrics">
+          <article class="metric-card">
+            <span>Focus readiness</span>
+            <strong id="focusScore">82%</strong>
+          </article>
+          <article class="metric-card">
+            <span>Cognitive load</span>
+            <strong id="loadScore">Moderate</strong>
+          </article>
+          <article class="metric-card advanced-only">
+            <span>Advanced signal</span>
+            <strong id="advancedSignal">4.2</strong>
+          </article>
+        </section>
+
+        <section class="content-card recommendations-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Personalized guidance</p>
+              <h2>Adaptive recommendations</h2>
+            </div>
+            <span id="recommendationMode">Balanced</span>
+          </div>
+          <div id="recommendations" class="recommendation-list"></div>
+        </section>
+
+        <section class="content-card task-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Workspace</p>
+              <h2 id="workspaceTitle">Study plan</h2>
+            </div>
+            <span id="timePreferenceLabel">Any time</span>
+          </div>
+          <div id="taskBlocks" class="task-blocks"></div>
+        </section>
+
+        <section class="content-card notifications-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Signals</p>
+              <h2>Interaction log</h2>
+            </div>
+            <span id="interactionCount">0 actions</span>
+          </div>
+          <ol id="interactionLog" class="interaction-log"></ol>
+        </section>
+
+        <section class="engine-panel" aria-labelledby="engine-title">
+          <div class="panel-heading">
+            <p class="eyebrow">AI Adaptation Engine</p>
+            <h2 id="engine-title">Why the interface changed</h2>
+          </div>
+          <p id="engineExplanation" aria-live="polite"></p>
+          <div class="engine-model">
+            <span>User model</span>
+            <span>Goal model</span>
+            <span>Behavior model</span>
+            <span>Accessibility model</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

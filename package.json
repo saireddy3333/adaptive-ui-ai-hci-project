@@ -1,0 +1,13 @@
+{
+  "name": "ai-adaptive-study-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI/HCI adaptive user interface demo for a course submission.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "screenshots": "node scripts/capture-screenshots.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  }
+}
