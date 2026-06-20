@@ -5,10 +5,9 @@ node_modules/
 .playwright/
 playwright-report/
 test-results/
-**pycache**/
+__pycache__/
 *.pyc
 .cache/
 dist/
 build/
 coverage/
-~$*.docx
